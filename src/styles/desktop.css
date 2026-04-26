@@ -1,0 +1,27 @@
+@media (min-width: 1024px) {
+    .app-wrapper {
+        max-width: 1440px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .layout-container {
+        grid-template-columns: 260px 1fr 320px;
+    }
+
+    .layout-right {
+        width: 320px;
+        position: sticky;
+        top: 16px;
+        align-self: start;
+    }
+
+    /* Desktop: always show timeline content */
+    .timeline-content-wrapper {
+        display: flex !important;
+    }
+
+    .mobile-toggle-view {
+        display: none !important;
+    }
+}

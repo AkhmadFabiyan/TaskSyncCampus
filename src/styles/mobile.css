@@ -1,0 +1,57 @@
+@media (max-width: 1023px) {
+    .app-wrapper {
+        padding: 12px;
+        gap: 12px;
+        height: auto;
+        overflow: visible;
+    }
+
+    /* Stack everything vertical */
+    .layout-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .layout-sidebar,
+    .layout-main,
+    .layout-right {
+        display: flex;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto;
+    }
+
+    /* Dashboard: 2x2 grid, NO horizontal scroll */
+    .insights-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    /* Timeline: collapsed by default */
+    .timeline-content-wrapper {
+        display: none !important;
+    }
+
+    .timeline-content-wrapper.expanded {
+        display: flex !important;
+    }
+
+    .mobile-toggle-view {
+        display: inline-flex !important;
+    }
+
+    /* Form: stack date inputs vertically */
+    .form-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* All cards: prevent overflow */
+    .card {
+        max-width: 100%;
+        overflow: hidden;
+    }
+}
