@@ -1,5 +1,6 @@
 # Rules, docs, and planning notes stay local (owner's choice)
 *.md
+!/README.md
 _kit/
 .claude/
 
@@ -9,3 +10,10 @@ out/
 .env*
 .DS_Store
 Thumbs.db
+/coverage
+/test-results
+/playwright-report
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+*.pem
