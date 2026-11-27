@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas · TaskSync Campus (prototype)</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="app">
+<main id="main">
+  <div class="page-h">
+    <div><p id="count"></p><h1>Tugas</h1></div>
+  </div>
+
+  <div class="filters">
+    <div class="field" style="flex:1 1 220px;max-width:320px"><label for="fc">Mata kuliah</label><select id="fc"><option value="">Semua mata kuliah</option></select></div>
+    <fieldset class="field" style="border:0;margin:0;padding:0"><legend>Status</legend>
+      <div class="chips" id="fs">
+        <button type="button" data-s="active">Aktif</button><button type="button" data-s="late">Terlambat</button>
+        <button type="button" data-s="today">Hari ini</button><button type="button" data-s="soon">≤ 3 hari</button>
+        <button type="button" data-s="done">Selesai</button><button type="button" data-s="all">Semua</button>
+      </div></fieldset>
+  </div>
+
+  <ul class="list" id="list"></ul>
+</main>
+</div>
+<script src="proto.js"></script>
+<script>
+const P = Proto;
+P.shell('tugas.html'); P.initMode();
+const fc = document.getElementById('fc');
+fc.insertAdjacentHTML('beforeend', P.COURSES.map((c, i) => `<option value="${i}">${c}</option>`).join(''));
+let st = new URLSearchParams(location.search).get('status') || 'active';
+
+function render() {
+  document.querySelectorAll('#fs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === st));
+  const rows = P.TASKS.filter(t => {
+    const k = P.status(t).key;
+    const okS = st === 'all' || (st === 'active' ? k !== 'done' : k === st);
+    return okS && (fc.value === '' || t.c == fc.value);
+  }).sort((a, b) => a.dl.localeCompare(b.dl));
+  document.getElementById('count').textContent = `${rows.length} tugas ditampilkan`;
+  document.getElementById('list').innerHTML = rows.length ? rows.map(t => P.taskCard(t, { actions: true })).join('')
+    : `<li class="empty panel">Tidak ada tugas dengan filter ini. <button class="btn btn-s" type="button" data-reset>Tampilkan semua tugas aktif</button></li>`;
+}
+document.getElementById('fs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st = b.dataset.s; render(); } });
+fc.addEventListener('change', render);
+document.addEventListener('click', e => { if (e.target.closest('[data-reset]')) { st = 'active'; fc.value = ''; render(); } });
+render();
+P.initCommon(render);
+</script>
+</body>
+</html>

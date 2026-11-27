@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Tile TaskSync Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Prototype: bukan kode produksi. Tiap kolom = satu arah tema, token di data-theme. */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#E9ECF1;color:#111}
+html[data-mode="dark"] body{background:#05080F;color:#eee}
+
+/* ---------- token per tema (terang) ---------- */
+[data-theme="a"]{--bg:#F5F7FB;--sf:#FFFFFF;--bd:#DCE3EE;--tx:#0F1B2D;--t2:#46556A;--pr:#1D5BE0;--on:#FFFFFF;--prs:#E6EEFF;--ink:#0B2A5B;
+ --dg:#B42318;--dgs:#FDECEA;--ur:#B93E0B;--urs:#FFF0E6;--wn:#8A5A00;--wns:#FFF6DB;--ok:#1A7346;--oks:#E6F5EC;
+ --fh:"Plus Jakarta Sans",sans-serif;--fb:"Plus Jakarta Sans",sans-serif;--fn:"Plus Jakarta Sans",sans-serif;--r1:6px;--r2:10px;--sh:0 1px 2px rgba(15,27,45,.06),0 2px 8px rgba(15,27,45,.05)}
+[data-theme="b"]{--bg:#FAF7F0;--sf:#FFFDF8;--bd:#E6DFD0;--tx:#1F1B16;--t2:#574F43;--pr:#0B2A5B;--on:#FFFFFF;--prs:#E9EEF8;--ink:#1D5BE0;
+ --dg:#A8231A;--dgs:#FBEAE6;--ur:#A9420C;--urs:#FCEEE2;--wn:#7E5700;--wns:#F8F0D8;--ok:#23704A;--oks:#E7F2EA;
+ --fh:"Newsreader",Georgia,serif;--fb:"Source Sans 3",sans-serif;--fn:"Source Sans 3",sans-serif;--r1:4px;--r2:6px;--sh:0 1px 0 #E6DFD0}
+[data-theme="c"]{--bg:#EDF0F5;--sf:#FFFFFF;--bd:#D5DCE7;--tx:#0A1324;--t2:#435069;--pr:#1D5BE0;--on:#FFFFFF;--prs:#E4ECFF;--ink:#0B2A5B;
+ --dg:#B42318;--dgs:#FDECEA;--ur:#B93E0B;--urs:#FFF0E6;--wn:#8A5A00;--wns:#FFF6DB;--ok:#1A7346;--oks:#E6F5EC;
+ --fh:"IBM Plex Sans",sans-serif;--fb:"IBM Plex Sans",sans-serif;--fn:"IBM Plex Mono",monospace;--r1:4px;--r2:8px;--sh:none}
+
+/* ---------- token per tema (gelap) ---------- */
+html[data-mode="dark"] [data-theme="a"]{--bg:#0B1220;--sf:#131C2E;--bd:#26334B;--tx:#E6ECF5;--t2:#A7B4C8;--pr:#7AA2FF;--on:#0B1220;--prs:#1A2A4D;--ink:#C9D8FF;
+ --dg:#FF8C82;--dgs:#3A1816;--ur:#FDAA6B;--urs:#3A2210;--wn:#F5C94A;--wns:#352B0C;--ok:#6FD8A4;--oks:#10301F;--sh:none}
+html[data-mode="dark"] [data-theme="b"]{--bg:#17140F;--sf:#221E18;--bd:#3A342A;--tx:#F2ECE1;--t2:#C0B6A6;--pr:#A9C1F5;--on:#17140F;--prs:#25293A;--ink:#A9C1F5;
+ --dg:#FF9A8F;--dgs:#3A1B17;--ur:#F5A86E;--urs:#382313;--wn:#EBC35A;--wns:#332A10;--ok:#86D3A8;--oks:#15301F;--sh:0 1px 0 #3A342A}
+html[data-mode="dark"] [data-theme="c"]{--bg:#0A1324;--sf:#111D33;--bd:#22314F;--tx:#E8EEF8;--t2:#A0AFC8;--pr:#5B8CFF;--on:#06101F;--prs:#16284D;--ink:#C9D8FF;
+ --dg:#FF8C82;--dgs:#3A1816;--ur:#FDAA6B;--urs:#3A2210;--wn:#F5C94A;--wns:#352B0C;--ok:#6FD8A4;--oks:#10301F}
+
+/* ---------- halaman ---------- */
+.top{max-width:1360px;margin:0 auto;padding:24px 16px 8px}
+.top h1{font:700 1.5rem/1.2 system-ui,sans-serif;margin:0 0 4px}
+.top p{margin:0 0 16px;max-width:70ch;opacity:.8}
+.mode{display:inline-flex;border:1px solid #9AA6B8;border-radius:8px;overflow:hidden}
+.mode button{font:inherit;font-size:.9rem;padding:8px 14px;min-height:44px;border:0;background:transparent;color:inherit;cursor:pointer}
+.mode button[aria-pressed="true"]{background:#1D5BE0;color:#fff}
+.grid{max-width:1360px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- kolom tema ---------- */
+.tile{background:var(--bg);color:var(--tx);font-family:var(--fb);border:1px solid var(--bd);border-radius:var(--r2);padding:20px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.tile h2{font:600 1.75rem/1.15 var(--fh);margin:0}
+.tag{font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);margin:0 0 4px}
+.why{margin:6px 0 0;color:var(--t2);font-size:.95rem}
+.lbl{font-size:.8rem;font-weight:600;color:var(--t2);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw div{border:1px solid var(--bd);border-radius:var(--r1);overflow:hidden;font-size:.72rem;background:var(--sf)}
+.sw i{display:block;height:40px}
+.sw span{display:block;padding:4px 6px;font-family:var(--fn);color:var(--t2)}
+.type .h{font:600 1.5rem/1.2 var(--fh);margin:0}
+.type .s{font:600 1.125rem/1.25 var(--fh);margin:4px 0}
+.type p{margin:0;font-size:1rem;line-height:1.6}
+.num{font-family:var(--fn);font-variant-numeric:tabular-nums;font-weight:600}
+
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 1rem/1 var(--fb);min-height:44px;padding:0 16px;border-radius:var(--r1);border:1px solid transparent;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--pr);color:var(--on)}
+.btn-s{background:var(--sf);color:var(--tx);border-color:var(--bd)}
+.btn-d{background:transparent;color:var(--dg);border-color:var(--dg)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select{font:400 1rem var(--fb);min-height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:var(--r1);background:var(--sf);color:var(--tx)}
+.field.err input{border-color:var(--dg);border-width:2px}
+.field .msg{color:var(--dg);font-size:.9rem;display:flex;gap:6px;align-items:flex-start}
+.field .msg svg{flex:none;width:16px;height:16px;margin-top:3px}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 .82rem/1 var(--fb);padding:6px 10px;border-radius:var(--r1)}
+.badge svg{width:14px;height:14px}
+.b-dg{background:var(--dgs);color:var(--dg)} .b-ur{background:var(--urs);color:var(--ur)}
+.b-wn{background:var(--wns);color:var(--wn)} .b-ok{background:var(--oks);color:var(--ok)}
+.b-pr{background:var(--prs);color:var(--ink)}
+
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r2);padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.card .meta{color:var(--t2);font-size:.9rem;margin:0}
+.card h3{font:600 1.15rem/1.25 var(--fh);margin:0}
+.dl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--t2)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--bd);border-radius:var(--r1);overflow:hidden}
+.seg button{font:600 .85rem var(--fn);min-height:44px;border:0;border-left:1px solid var(--bd);background:var(--sf);color:var(--t2);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--pr);color:var(--on)}
+
+.icons{display:flex;gap:16px;color:var(--tx)} .icons svg{width:24px;height:24px}
+
+/* ---------- elemen khas ---------- */
+/* A: sudut terpotong dari celah heksagon logo */
+.hexchip{display:inline-flex;align-items:center;gap:8px;background:var(--pr);color:var(--on);font:700 .95rem/1 var(--fb);padding:10px 20px 10px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.hexcard{position:relative;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+/* B: garis buku + centang tebal seperti logo */
+.ruled{border-left:2px solid var(--bd);margin-left:10px;padding-left:20px;display:flex;flex-direction:column;gap:14px}
+.ruled div{position:relative;font-size:.95rem}
+.ruled div::before{content:"";position:absolute;left:-28px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--sf);border:2px solid var(--bd)}
+.ruled .done{color:var(--t2);text-decoration:line-through}
+.ruled .done::before{background:var(--ok);border-color:var(--ok)}
+.bigcheck{width:40px;height:40px;color:var(--ok)}
+/* C: hitung mundur H-n */
+.hn{font:600 1.05rem/1 var(--fn);padding:8px 10px;border-radius:var(--r1);border:1px solid currentColor;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--t2);margin:6px 0 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1v13c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1z"/><path d="M12 7v13"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+</svg>
+
+<header class="top">
+ <h1>Style tile TaskSync Campus</h1>
+ <p>Tiga arah tema dari brief: rapi, tenang, fokus. Semuanya memakai biru logo. Pilih satu, atau gabungkan (misalnya "warna dari A, huruf dari C"). Cek tiap tema di mode terang dan gelap.</p>
+ <div class="mode" role="group" aria-label="Mode tampilan">
+  <button type="button" data-m="light" aria-pressed="true">Terang</button>
+  <button type="button" data-m="dark" aria-pressed="false">Gelap</button>
+ </div>
+</header>
+
+<main class="grid">
+<!-- ================= A ================= -->
+<section class="tile" data-theme="a" aria-labelledby="ta">
+ <div>
+  <p class="tag">Tema A</p>
+  <h2 id="ta">Biru Kampus</h2>
+  <p class="why">Paling dekat dengan referensi: biru logo sebagai warna utama dan latar netral sejuk. Plus Jakarta Sans adalah huruf buatan Indonesia yang ramah dibaca di HP. Kesannya rapi dan bersih.</p>
+ </div>
+ <div><p class="lbl">Warna</p>
+  <div class="sw">
+   <div><i style="background:var(--pr)"></i><span>utama</span></div>
+   <div><i style="background:var(--tx)"></i><span>teks</span></div>
+   <div><i style="background:var(--sf)"></i><span>kartu</span></div>
+   <div><i style="background:var(--bg)"></i><span>latar</span></div>
+   <div><i style="background:var(--dg)"></i><span>terlambat</span></div>
+   <div><i style="background:var(--ur)"></i><span>hari ini</span></div>
+   <div><i style="background:var(--wn)"></i><span>≤ 3 hari</span></div>
+   <div><i style="background:var(--ok)"></i><span>selesai</span></div>
+  </div>
+ </div>
+ <div class="type"><p class="lbl">Huruf: Plus Jakarta Sans</p>
+  <p class="h">Perlu dikerjakan</p><p class="s">Makalah Struktur Bahasa</p>
+  <p>Kamu punya 3 tugas yang deadline-nya minggu ini. Mulai dari yang paling dekat.</p>
+  <p class="num">Minggu ke-7 · 24 Nov 2026</p>
+ </div>
+ <div><p class="lbl">Tombol</p><div class="row">
+  <button class="btn btn-p"><svg><use href="#i-plus"/></svg>Tugas</button>
+  <button class="btn btn-s">Batal</button>
+  <button class="btn btn-d">Hapus</button></div></div>
+ <div class="field err"><label for="a1">Deadline</label><input id="a1" type="text" value="18 November 2026">
+  <p class="msg"><svg><use href="#i-alert"/></svg>Deadline tidak boleh sebelum tanggal tugas diberikan (20 November 2026).</p></div>
+ <div><p class="lbl">Status</p><div class="row">
+  <span class="badge b-dg"><svg><use href="#i-alert"/></svg>Terlambat 2 hari</span>
+  <span class="badge b-ur"><svg><use href="#i-clock"/></svg>Hari ini, 23.59</span>
+  <span class="badge b-wn">2 hari lagi</span>
+  <span class="badge b-ok"><svg><use href="#i-check"/></svg>Selesai</span></div></div>
+ <div class="card hexcard">
+  <p class="meta">Bahasa Indonesia · Tugas Harian</p><h3>Makalah Struktur Bahasa</h3>
+  <div class="dl"><span>Deadline: Kamis, 26 Nov</span><span class="badge b-wn">2 hari lagi</span></div>
+  <div class="seg" role="group" aria-label="Progres"><button>0</button><button>25</button><button>50</button><button aria-pressed="true">75</button><button>100</button></div>
+ </div>
+ <div><p class="lbl">Elemen khas: sudut heksagon</p>
+  <span class="hexchip"><svg width="18" height="18"><use href="#i-cal"/></svg>Minggu ke-7</span>
+  <p class="note">Sudut kanan atas terpotong, diambil dari celah heksagon logo. Dipakai di label minggu, kartu tugas, dan menu aktif.</p></div>
+ <div><p class="lbl">Ikon: garis 2 px, sudut bulat</p><div class="icons">
+  <svg><use href="#i-book"/></svg><svg><use href="#i-list"/></svg><svg><use href="#i-cal"/></svg><svg><use href="#i-clock"/></svg><svg><use href="#i-check"/></svg></div></div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="tile" data-theme="b" aria-labelledby="tb">
+ <div>
+  <p class="tag">Tema B</p>
+  <h2 id="tb">Buku Catatan</h2>
+  <p class="why">Latar kertas hangat dan biru tua dari centang logo sebagai warna utama. Judul memakai serif Newsreader, isi memakai Source Sans 3. Terasa seperti agenda kuliah: tenang dan tidak terburu-buru.</p>
+ </div>
+ <div><p class="lbl">Warna</p>
+  <div class="sw">
+   <div><i style="background:var(--pr)"></i><span>utama</span></div>
+   <div><i style="background:var(--tx)"></i><span>teks</span></div>
+   <div><i style="background:var(--sf)"></i><span>kartu</span></div>
+   <div><i style="background:var(--bg)"></i><span>latar</span></div>
+   <div><i style="background:var(--dg)"></i><span>terlambat</span></div>
+   <div><i style="background:var(--ur)"></i><span>hari ini</span></div>
+   <div><i style="background:var(--wn)"></i><span>≤ 3 hari</span></div>
+   <div><i style="background:var(--ok)"></i><span>selesai</span></div>
+  </div>
+ </div>
+ <div class="type"><p class="lbl">Huruf: Newsreader + Source Sans 3</p>
+  <p class="h">Perlu dikerjakan</p><p class="s">Makalah Struktur Bahasa</p>
+  <p>Kamu punya 3 tugas yang deadline-nya minggu ini. Mulai dari yang paling dekat.</p>
+  <p class="num">Minggu ke-7 · 24 Nov 2026</p>
+ </div>
+ <div><p class="lbl">Tombol</p><div class="row">
+  <button class="btn btn-p"><svg><use href="#i-plus"/></svg>Tugas</button>
+  <button class="btn btn-s">Batal</button>
+  <button class="btn btn-d">Hapus</button></div></div>
+ <div class="field err"><label for="b1">Deadline</label><input id="b1" type="text" value="18 November 2026">
+  <p class="msg"><svg><use href="#i-alert"/></svg>Deadline tidak boleh sebelum tanggal tugas diberikan (20 November 2026).</p></div>
+ <div><p class="lbl">Status</p><div class="row">
+  <span class="badge b-dg"><svg><use href="#i-alert"/></svg>Terlambat 2 hari</span>
+  <span class="badge b-ur"><svg><use href="#i-clock"/></svg>Hari ini, 23.59</span>
+  <span class="badge b-wn">2 hari lagi</span>
+  <span class="badge b-ok"><svg><use href="#i-check"/></svg>Selesai</span></div></div>
+ <div class="card">
+  <p class="meta">Bahasa Indonesia · Tugas Harian</p><h3>Makalah Struktur Bahasa</h3>
+  <div class="dl"><span>Deadline: Kamis, 26 Nov</span><span class="badge b-wn">2 hari lagi</span></div>
+  <div class="seg" role="group" aria-label="Progres"><button>0</button><button>25</button><button>50</button><button aria-pressed="true">75</button><button>100</button></div>
+ </div>
+ <div><p class="lbl">Elemen khas: garis buku dan centang tebal</p>
+  <div class="row" style="align-items:flex-start;gap:20px">
+   <div class="ruled">
+    <div class="done">Riset &amp; outline · 20 Nov</div>
+    <div>Draf isi · 24 Nov</div>
+    <div>Revisi &amp; kumpul · 28 Nov</div>
+   </div>
+   <svg class="bigcheck" aria-label="Selesai"><use href="#i-check"/></svg>
+  </div>
+  <p class="note">Timeline digambar seperti garis tepi buku. Centang tebal dengan ujung bulat, diambil dari logo, muncul saat tugas tuntas.</p></div>
+ <div><p class="lbl">Ikon: garis 2 px, sudut bulat</p><div class="icons">
+  <svg><use href="#i-book"/></svg><svg><use href="#i-list"/></svg><svg><use href="#i-cal"/></svg><svg><use href="#i-clock"/></svg><svg><use href="#i-check"/></svg></div></div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="tile" data-theme="c" aria-labelledby="tc">
+ <div>
+  <p class="tag">Tema C</p>
+  <h2 id="tc">Mode Fokus</h2>
+  <p class="why">Padat dan lurus, seperti alat kerja. IBM Plex Sans untuk teks, IBM Plex Mono untuk tanggal dan hitung mundur supaya angka sejajar. Tanpa bayangan; batas antarbagian cukup dengan garis. Mode gelapnya paling nyaman untuk belajar malam.</p>
+ </div>
+ <div><p class="lbl">Warna</p>
+  <div class="sw">
+   <div><i style="background:var(--pr)"></i><span>utama</span></div>
+   <div><i style="background:var(--tx)"></i><span>teks</span></div>
+   <div><i style="background:var(--sf)"></i><span>kartu</span></div>
+   <div><i style="background:var(--bg)"></i><span>latar</span></div>
+   <div><i style="background:var(--dg)"></i><span>terlambat</span></div>
+   <div><i style="background:var(--ur)"></i><span>hari ini</span></div>
+   <div><i style="background:var(--wn)"></i><span>≤ 3 hari</span></div>
+   <div><i style="background:var(--ok)"></i><span>selesai</span></div>
+  </div>
+ </div>
+ <div class="type"><p class="lbl">Huruf: IBM Plex Sans + Plex Mono</p>
+  <p class="h">Perlu dikerjakan</p><p class="s">Makalah Struktur Bahasa</p>
+  <p>Kamu punya 3 tugas yang deadline-nya minggu ini. Mulai dari yang paling dekat.</p>
+  <p class="num">Minggu ke-7 · 24 Nov 2026</p>
+ </div>
+ <div><p class="lbl">Tombol</p><div class="row">
+  <button class="btn btn-p"><svg><use href="#i-plus"/></svg>Tugas</button>
+  <button class="btn btn-s">Batal</button>
+  <button class="btn btn-d">Hapus</button></div></div>
+ <div class="field err"><label for="c1">Deadline</label><input id="c1" type="text" value="18 November 2026">
+  <p class="msg"><svg><use href="#i-alert"/></svg>Deadline tidak boleh sebelum tanggal tugas diberikan (20 November 2026).</p></div>
+ <div><p class="lbl">Status</p><div class="row">
+  <span class="badge b-dg"><svg><use href="#i-alert"/></svg>Terlambat 2 hari</span>
+  <span class="badge b-ur"><svg><use href="#i-clock"/></svg>Hari ini, 23.59</span>
+  <span class="badge b-wn">2 hari lagi</span>
+  <span class="badge b-ok"><svg><use href="#i-check"/></svg>Selesai</span></div></div>
+ <div class="card">
+  <div class="dl"><p class="meta">Bahasa Indonesia · Tugas Harian</p><span class="hn" style="color:var(--wn)">H-2</span></div>
+  <h3>Makalah Struktur Bahasa</h3>
+  <div class="dl"><span class="num">Kam 26/11 · 23.59</span></div>
+  <div class="seg" role="group" aria-label="Progres"><button>0</button><button>25</button><button>50</button><button aria-pressed="true">75</button><button>100</button></div>
+ </div>
+ <div><p class="lbl">Elemen khas: hitung mundur H-n</p>
+  <div class="row"><span class="hn" style="color:var(--dg)">H+2</span><span class="hn" style="color:var(--ur)">H-0</span><span class="hn" style="color:var(--wn)">H-2</span><span class="hn" style="color:var(--t2)">H-9</span></div>
+  <p class="note">Setiap tugas menampilkan sisa hari dalam huruf mono, warnanya mengikuti status. Bisa dibaca sekilas tanpa membuka kalender.</p></div>
+ <div><p class="lbl">Ikon: garis 2 px, sudut bulat</p><div class="icons">
+  <svg><use href="#i-book"/></svg><svg><use href="#i-list"/></svg><svg><use href="#i-cal"/></svg><svg><use href="#i-clock"/></svg><svg><use href="#i-check"/></svg></div></div>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{
+ document.documentElement.dataset.mode=b.dataset.m;
+ document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===e.target));
+}));
+</script>
+</body>
+</html>

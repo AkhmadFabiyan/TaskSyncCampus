@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda · TaskSync Campus (prototype)</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="app">
+<main id="main">
+  <div class="page-h">
+    <div><p id="today"></p><h1>Perlu dikerjakan</h1></div>
+    <span class="weekchip" id="wk"></span>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="split">
+    <section aria-labelledby="h-urgent">
+      <div class="sec-h"><h2 id="h-urgent">Paling mendesak</h2><a href="tugas.html">Semua tugas</a></div>
+      <ul class="list" id="urgent"></ul>
+    </section>
+    <section class="panel" aria-labelledby="h-ms">
+      <div class="sec-h"><h2 id="h-ms">Milestone berikutnya</h2><a href="#timeline" data-soon="Timeline">Timeline</a></div>
+      <ol class="ms" id="ms"></ol>
+    </section>
+  </div>
+</main>
+</div>
+<script src="proto.js"></script>
+<script>
+const P = Proto;
+P.shell('index.html'); P.initMode();
+document.getElementById('today').textContent = `${P.HARI[P.TODAY.getDay()]}, ${P.TODAY.getDate()} ${P.BULAN[P.TODAY.getMonth()]} 2026`;
+document.getElementById('wk').textContent = `Minggu ke-${P.week} semester`;
+
+function render() {
+  const by = k => P.TASKS.filter(t => P.status(t).key === k).length;
+  const stats = [
+    ['late', 'Terlambat', by('late'), 'var(--dg)'], ['today', 'Deadline hari ini', by('today'), 'var(--ur)'],
+    ['soon', 'Zona siaga (≤ 3 hari)', by('soon'), 'var(--wn)'], [null, 'Mata kuliah aktif', P.COURSES.length, 'var(--pr)'],
+  ];
+  document.getElementById('stats').innerHTML = stats.map(([k, l, n, c]) =>
+    `<a class="stat" style="--c:${n ? c : 'var(--bd)'}" href="${k ? 'tugas.html?status=' + k : '#mata-kuliah'}" ${k ? '' : 'data-soon="Mata kuliah"'}><b>${n}</b><span>${l}</span></a>`).join('');
+
+  const urgent = P.TASKS.filter(t => ['late', 'today', 'soon'].includes(P.status(t).key)).sort((a, b) => a.dl.localeCompare(b.dl));
+  document.getElementById('urgent').innerHTML = urgent.length ? urgent.map(t => P.taskCard(t)).join('')
+    : `<li class="empty panel">Tidak ada tugas mendesak. Santai sebentar, atau cicil tugas berikutnya di halaman <a href="tugas.html">Tugas</a>.</li>`;
+
+  document.getElementById('ms').innerHTML = P.MILESTONES.map(m => {
+    const t = P.TASKS.find(x => x.id === m.task);
+    return t ? `<li class="${m.late ? 'late' : ''}"><b>${m.t}</b><span>${P.COURSES[t.c]} · ${t.t}</span><br><span>${m.late ? 'Terlambat · ' : ''}${P.fmt(m.d)}</span></li>` : '';
+  }).join('');
+}
+render();
+P.initCommon(render);
+</script>
+</body>
+</html>
